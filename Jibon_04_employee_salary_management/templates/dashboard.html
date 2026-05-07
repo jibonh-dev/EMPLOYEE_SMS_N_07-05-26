@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card text-white bg-primary">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div><div class="fs-2 fw-bold">{{ dept_count }}</div><div>Departments</div></div>
+        <i class="bi bi-diagram-3 fs-1 opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-success">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div><div class="fs-2 fw-bold">{{ desig_count }}</div><div>Designations</div></div>
+        <i class="bi bi-award fs-1 opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-info">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div><div class="fs-2 fw-bold">{{ emp_count }}</div><div>Employees</div></div>
+        <i class="bi bi-people fs-1 opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-warning">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div><div class="fs-2 fw-bold">{{ salary_count }}</div><div>Salary Records</div></div>
+        <i class="bi bi-cash-stack fs-1 opacity-50"></i>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title">Quick Actions</h6>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <a href="{% url 'emp_create' %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-person-plus"></i> Add Employee</a>
+          <a href="{% url 'salary_create' %}" class="btn btn-sm btn-outline-success"><i class="bi bi-plus-circle"></i> Add Salary</a>
+          <a href="{% url 'dept_create' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus"></i> Add Department</a>
+          <a href="{% url 'desig_create' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus"></i> Add Designation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
